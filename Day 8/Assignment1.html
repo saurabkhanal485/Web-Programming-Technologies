@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Assignment 1</title>
+    </head>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        function showData(){
+            let request = new XMLHttpRequest();
+            request.open("GET" , "https://fake-json-api.mock.beeceptor.com/users");
+            request.send();
+            request.onload=function(){
+                console.log(this.responseText)
+                document.getElementById("p1").innerText=this.responseText;
+            }
+        }
+    </script>
+
+    <body>
+
+        Show Data : <label></label><br><br>
+
+        <button type="button" onclick="showData()">Get Data </button><br><br>
+
+
+        <p id="p1"></p>
+    </body>
+</html>

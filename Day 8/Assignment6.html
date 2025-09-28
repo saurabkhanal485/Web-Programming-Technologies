@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>jQuery addClass/removeClass/toggleClass Example</title>
+  <style>
+    .highlight {
+      background-color: yellow;
+      font-weight: bold;
+    }
+    .error {
+      color: red;
+    }
+    .success {
+      color: green;
+    }
+  </style>
+
+ 
+
+</head>
+<body>
+
+  <h2 id="myHeading">Hello, style me!</h2>
+
+  <button id="btnAdd">Add Highlight</button>
+  <button id="btnRemove">Remove Highlight</button>
+  <button id="btnToggle">Toggle Highlight</button>
+
+  <br><br>
+
+  <p id="message">This is a message.</p>
+  <button id="btnError">Show Error</button>
+  <button id="btnSuccess">Show Success</button>
+
+  <script>
+
+    $("#btnAdd").click(function() {
+      $("#myHeading").addClass("highlight");
+    });
+
+    $("#btnRemove").click(function() {
+      $("#myHeading").removeClass("highlight");
+    });
+
+    $("#btnToggle").click(function() {
+      $("#myHeading").toggleClass("highlight");
+    });
+
+    $("#btnError").click(function() {
+      $("#message").removeClass("success").addClass("error").text("Error: Something went wrong.");
+    });
+
+    $("#btnSuccess").click(function() {
+      $("#message").removeClass("error").addClass("success").text("Success: Everything is fine!");
+    });
+  </script>
+</body>
+
+
+</html>

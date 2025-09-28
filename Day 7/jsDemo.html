@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>JQUERY
+        </title>
+       <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script>
+            $(document) .ready(
+                function(){
+                    $("#hidepara").click(function() {
+                        $("#p1").hide()
+                        $("#p2").hide()
+                    })
+
+                
+                    $("#showpara").click( function(){
+                        $("#p1").show()
+                        $("#p2").show()
+                    })
+                }
+            )
+        </script>
+    </head>
+
+    <body>
+        <p id = "p1">This is the first paragraph!</p><br>
+        <p id ="p2"> This is the second Paragraph!</p><br>
+        <button type = "button" id="hidepara"> Hide</button><br><br>
+        <button type="button" id="showpara" > Unhide</button>
+    </body>
+</html>

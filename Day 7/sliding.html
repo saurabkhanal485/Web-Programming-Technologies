@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>jQuery slideDown / slideUp Demo</title>
+  <style>
+    #adBox {
+      display: none; /* Hidden initially */
+      width: 300px;
+      padding: 20px;
+      background-color: #c8e6c9;
+      border: 2px solid #388e3c;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    #closeAd {
+      background-color: #d32f2f;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    #showAd {
+      margin: 30px;
+      padding: 10px 15px;
+      background-color: #1976d2;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+<body>
+
+  <h1>Welcome to Our Product Page!</h1>
+
+  <!-- Show Ad Button -->
+  <button id="showAd">Show Ad</button>
+
+  <!-- Ad Box -->
+  <div id="adBox">
+    <strong>🎉 Special Offer Just for You!</strong>
+    <p>Subscribe now and get 3 months free.</p>
+    <button id="closeAd">Close Ad</button>
+  </div>
+
+  <script>
+    // Slide down ad when "Show Ad" button is clicked
+    $("#showAd").click(function() {
+      $("#adBox").slideDown(500);
+    });
+
+    // Slide up ad when "Close Ad" button is clicked
+    $("#closeAd").click(function() {
+      $("#adBox").slideUp(500);
+    });
+  </script>
+
+</body>
+</html>

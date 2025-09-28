@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Animations with callback functions</title>
+
+        <style>
+            body{
+                margin: 0;
+                overflow: hidden;
+            }
+
+            #box1,#box2{
+                width:100px;
+                height: 100px;
+                position: absolute;
+                top: 0;
+            }
+
+            #box1{
+                left: 0;
+                background-color: blue;
+            }
+
+            #box2{
+                right: 0;
+                background-color: red;
+            }
+        </style>
+    </head>
+
+    <body>
+        
+        <div id="box1"></div>
+        <div id="box2"></div>
+    <script>
+       let position1=0;
+       let position2=0;
+
+       const moveBox1 = setInterval(()=>{
+        position1 += 2;
+        document.getElementById("box1").style.top=position1 + "px";
+       }, 20);
+
+       const moveBox2 =setInterval(() =>{
+        position2 += 2;
+        document.getElementById("box2").style.top=position2 + "px";
+       },20);
+
+       setTimeout(() =>{
+        clearInterval(moveBox2);
+       }, 1000)
+    </script>
+    </body>
+</html>

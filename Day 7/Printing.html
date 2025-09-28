@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Multiline Text on Click</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+<p id="myPara" style="cursor:pointer; border:1px solid #ccc; padding:10px; width:300px;">
+  Click me to print multiline text!
+</p>
+
+<script>
+  $(document).ready(function() {
+    $("#myPara").click(function() {
+     // const multilineText = ;
+      
+    //  const htmlText = multilineText.replace(/\n/g, "<br>");
+      $(this).html("JAMES<br>SAURAB<br>And KHANNAA.");
+    });
+  });
+</script>
+
+</body>
+</html>
+

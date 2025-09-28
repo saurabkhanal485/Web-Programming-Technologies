@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>user data form</title>
+
+        <style>
+            input{
+            margin:5px;
+            padding:5px;
+            }
+
+            table{
+                margin-top: 20px;
+                border-collapse: collapse;
+                width: 50px;
+            }
+
+
+            th,td{
+                border: 1px solid #aaa;
+                padding: 8px;
+                text-align: left;
+            }
+
+            th{
+                background-color: #eee;
+            }
+
+
+        </style>
+
+    </head>
+
+    <body>
+        
+        <h2>Enter user detail</h2>
+        FirstName:<input type="text" id="FirstName"><br>
+LastName:<input type="text" id="LastName"><br>
+Age:<input type="Number" id="age"><br>
+
+<button onclick="SubmitData()">submit</button>
+
+<h3>JSON output:</h3>
+
+<pre id="jsonOutput"></pre>
+
+
+<h3>user Data table:</h3>
+
+<table id="usertable" style="display:none">
+
+    <thead>
+        <Tr>
+            <th>FirstName</th> <th>LastName</th> <th>age</th>
+        </Tr>
+    </thead>
+
+    <tbody id="tableBody"></tbody>
+</table>
+
+<script>
+    function SubmitData(){
+        const FirstName=document.getElementById("FirstName").value.trim();
+        const LastName=document.getElementById("LastName").value.trim();
+        const age=document.getElementById("age").value.trim();
+
+        const user={
+            FirstName:FirstName,
+            LastName:LastName,
+            age:age
+        };
+
+        const jsonData=JSON.stringify(user,null,2);
+
+        document.getElementById('jsonOutput').textContent=jsonData;
+        const table=document.getElementById("usertable");
+        const tbody=document.getElementById("tableBody");
+
+
+        tbody.innerHTML=" ";
+         const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${user.FirstName}</td>
+      <td>${user.LastName}</td>
+      <td>${user.age}</td>
+    `;
+    tbody.appendChild(row);
+
+    
+    table.style.display = 'table';
+    }
+</script>
+
+
+
+    </body>
+</html>

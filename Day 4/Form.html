@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>Form Validation</title>
+    </head>
+    <body>
+        <div class="form-container">
+            <form id="user-form" onsubmit="return validateform()">
+                <h1>User Information</h1>
+                <div class="form group" ></div>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name">
+                <div class="error msg" id="name-error"></div>
+            </form> 
+            <br/> <br/>
+            <form id="user-form" onsubmit="return validateform()">
+                <div class="form group" ></div>
+                <label for="Age">Age:</label>
+                <input type="number" id="Age" name="Age">
+                <div class="error msg" id="age-error"></div>
+            </form>
+            <br/> <br/>
+                <div class="form group" ></div>
+                <input type="submit" />
+                <div class="error msg" id=""></div>
+            <br/><br/>
+        </div>
+        <script>
+            function validateform(){
+                let isValid=true;
+                let nameInput=document.getElementById('name');
+                let ageInput=document.getElementById('Age');
+                let nameError=document.getElementById('name-error');
+                let ageError=document.getElementById('age-error');
+            
+            nameError.textContent='';
+            ageError.textContent='';
+
+            if(nameInput.value.trim() === ''){
+                nameError.textContent="Name cannot be Empty!";
+                isvalid="False";
+            }
+
+            if(ageInput.value ==='' || isNaN(ageInput.value) || ageInput.value < 10){
+                ageError.textContent = "Age Must be Greater than 10!";
+                isvalid=false;
+            }
+            return isValid;
+        }
+        </script>
+        
+    </body>
+
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>HBS Calculator!</title>
+    </head>
+
+    <body>
+        <h1>HBS CALCULATOR</h1>
+
+        <form action = "/calculate" method = "POST">
+        Enter First number : <label for = "num1"></label>
+        <br><br>
+        <input type = "number" id = "num1" name="num1">
+        <br><br>
+        Enter Second number : <label for= "num2"></label>
+        <br><br>
+        <input type = "number" id="num2" name = "num2">
+        <br><br>
+
+        <button type="submit">Submit</button>
+        </form>
+
+
+        {{#if result}}
+        <h2>Result</h2>
+        <p>The sum of {{num1}} and {{num2}} is : {{result}}</p>
+        {{/if}}
+    </body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            jquer .onLoad() Example
+        </title>
+
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+        <script>
+            $(document).ready(
+                function(){
+                    $("#loadBtn").click(
+                        function(){
+                            $("#content").load("data.html")
+                        }
+                    )
+                }
+            )
+        </script>
+    </head>
+
+    <body>
+        <div id="content"> Click on the button to load content</div>
+        <button id="loadBtn">Load Content</button> 
+    </body>
+</html>

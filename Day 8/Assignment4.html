@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>validations</title>
+
+        <style>
+            .message{
+                color: red;
+                font-size: 0.8em;
+                display: none;
+            }
+
+            input:invalid+.message{
+                display: block;
+            }
+
+            input:valid+.message{
+                display: none;
+            }
+
+            input{
+                display: block;
+
+                margin-bottom: 7px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h2>register form</h2>
+
+        <form >
+
+            <label for="username">Username (3-10 characters):</label>
+    <input
+      type="text"
+      id="username"
+      name="username"
+      required
+      minlength="3"
+      maxlength="10"
+    >
+    <span class="error-message">Username must be 3 to 10 characters long.</span>
+
+    
+    <label for="password">Password (1-50 characters):</label>
+    <input
+      type="password"
+      id="password"
+      name="password"
+      required
+      minlength="5"
+      maxlength="15"
+    >
+    <span class="error-message">Password must be 1 to 15 characters long.</span>
+
+    <br><br>
+    <button type="submit">Submit</button>
+        </form>
+    </body>
+</html>

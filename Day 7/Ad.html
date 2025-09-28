@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fade In/Out Ad Example</title>
+  <style>
+    #adBox {
+      display: none; /* Initially hidden */
+      width: 300px;
+      height: 150px;
+      background-color: #ffeb3b;
+      border: 2px solid #fbc02d;
+      padding: 20px;
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    #closeAd {
+      margin-top: 20px;
+      background-color: #f44336;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    #closeAd:hover {
+      background-color: #d32f2f;
+    }
+  </style>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+<body>
+
+  <h1>Welcome to Our Website!</h1>
+  <p>Enjoy the content and check out this special offer below.</p>
+
+  <!-- Ad Box -->
+  <div id="adBox">
+    <strong>🔥 Limited Time Offer!</strong>
+    <p>Get 50% off on your first purchase.</p>
+    <button id="closeAd">Close Ad</button>
+  </div>
+
+  <!-- jQuery Script -->
+  <script>
+    // Fade in the ad when the page loads
+    $(document).ready(function() {
+      $("#adBox").fadeIn(1000); // 1000ms = 1s fade-in
+    });
+
+    // Fade out the ad when the button is clicked
+    $("#closeAd").click(function() {
+      $("#adBox").fadeOut(800); // 800ms = 0.8s fade-out
+    });
+  </script>
+
+</body>
+</html>

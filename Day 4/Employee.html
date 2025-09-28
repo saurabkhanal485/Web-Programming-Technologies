@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Data Form</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+        table {
+            margin-top: 20px;
+            border-collapse: collapse;
+            width: 100%;
+        }
+        table, th, td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Employee Data Form</h2>
+    <form onsubmit="submitForm(event)">
+        <label>First Name:</label><br>
+        <input type="text" id="firstName">
+        <div class="error" id="firstNameError"></div><br>
+
+        <label>Last Name:</label><br>
+        <input type="text" id="lastName">
+        <div class="error" id="lastNameError"></div><br>
+
+        <label>Email:</label><br>
+        <input type="email" id="email">
+        <div class="error" id="emailError"></div><br>
+
+        <label>Date of Birth:</label><br>
+        <input type="date" id="dob">
+        <div class="error" id="dobError"></div><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <div id="output"></div>
+
+    <script>
+        function submitForm(event) {
+            event.preventDefault();
+
+            // Get values
+            const firstName = document.getElementById("firstName").value.trim();
+            const lastName = document.getElementById("lastName").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const dob = document.getElementById("dob").value;
+
+            // Error message elements
+            const firstNameError = document.getElementById("firstNameError");
+            const lastNameError = document.getElementById("lastNameError");
+            const emailError = document.getElementById("emailError");
+            const dobError = document.getElementById("dobError");
+
+            // Clear previous errors
+            firstNameError.textContent = "";
+            lastNameError.textContent = "";
+            emailError.textContent = "";
+            dobError.textContent = "";
+
+            let isValid = true;
+
+            // Validation
+            if (firstName === "") {
+                firstNameError.textContent = "First name is required.";
+                isValid = false;
+            }
+            if (lastName === "") {
+                lastNameError.textContent = "Last name is required.";
+                isValid = false;
+            }
+            if (email === "") {
+                emailError.textContent = "Email is required.";
+                isValid = false;
+            }
+            if (dob === "") {
+                dobError.textContent = "Date of birth is required.";
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Display data in table
+                const outputDiv = document.getElementById("output");
+                outputDiv.innerHTML = `
+                    <h3>Submitted Employee Data</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Email</th>
+                                <th>Date of Birth</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>${firstName}</td>
+                                <td>${lastName}</td>
+                                <td>${email}</td>
+                                <td>${dob}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `;
+            }
+        }
+    </script>
+
+</body>
+</html>

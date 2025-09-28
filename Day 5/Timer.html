@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Timer</title>
+        <style>
+            body{
+                  font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+            #timer {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+        }
+        </style>
+        </head>
+        <body>
+            <div id="timer"></div>
+            <script>
+                function updateTime(){
+                    const date = new Date();
+
+                    const formattedTime = date.toLocaleTimeString();
+
+                    const timerElement = document.getElementById("timer")
+
+                    timerElement.textContent = formattedTime;
+        }
+
+          updateTime();
+   
+        
+            setInterval(updateTime, 1000);
+            </script>
+        </body>
+    
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Dynamic UserName</title>
+    </head>
+    <body>
+        FirstName : <input type="text" id = "fname"><br><br>
+        LastName : <input type="text" id = "lname"><br><br>
+        Age: <input type = "number" id = "age"><br><br>
+
+        
+
+        <button onclick="submitData()">Create</button>
+
+        <h3> jsonOutput : </h3><br><br>
+
+        <pre id ="jsonOutput"></pre>
+
+        <h3>Table Data </h3><br><br>
+
+        <table border="1px" id="userTable">
+            <thead>
+                <th>FirstName</th>
+                <th>LastName</th>
+                <th>Age</th>
+            </thead>
+        <tbody id="tbody"></tbody>
+        </table>
+
+        <pre id ="dynamicUsername" >The Dynamically created UserName is :  </pre> <br><br>
+
+        <script>
+            function submitData(){
+                const firstName=document.getElementById("fname").value.trim();
+                const firstNameTwoChar = firstName.slice(0,2);
+                const lastName =document.getElementById("lname").value.trim();
+                const lastNameTwoChar = lastName.slice(-2);
+                const Age=document.getElementById("age").value.trim();  
+            
+
+            const user = {
+                FirstName : firstName,
+                LastName:lastName,
+                Age:Age
+            }
+
+            const jsonData = JSON.stringify(user, null,2);
+
+            document.getElementById("jsonOutput").textContent=jsonData;
+
+            const table =document.getElementById("userTable");
+            const tbody=document.getElementById("tbody");
+
+            tbody.innerHTML="";
+            const row = document.createElement("tr");
+            row.innerHTML = `
+            <td>${user.FirstName}</td>
+            <td>${user.LastName}</td>
+            <td>${user.Age}</td>
+            `;
+
+            tbody.appendChild(row);
+
+            document.getElementById("dynamicUsername").textContent=firstNameTwoChar+lastNameTwoChar+Age;
+
+        }
+
+        </script>
+    </body>
+</html>

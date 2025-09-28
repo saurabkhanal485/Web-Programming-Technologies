@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Scrolling Quote</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <style>
+    #quote-container {
+      width: 400px;
+      height: 50px;
+      overflow: hidden;
+      border: 2px solid #333;
+      position: relative;
+      background-color: #f0f8ff;
+    }
+
+    #quote {
+      position: absolute;
+      white-space: nowrap;
+      font-family: 'Georgia', serif;
+      font-size: 24px;
+      color: #007ACC;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 0;
+    }
+  </style>
+</head>
+<body>
+
+<div id="quote-container">
+  <div id="quote">"Tomorrow will never come - Saurab Khanal"</div>
+</div>
+
+<script>
+  $(document).ready(function() {
+    const $quote = $("#quote");
+    const $container = $("#quote-container");
+
+    const containerWidth = $container.width();
+    const quoteWidth = $quote.width();
+
+    let leftPos = 0;
+    let rightPos = containerWidth - quoteWidth;
+
+    let count = 0;
+    const maxLeftToRight = 4;
+
+    function animateLeftToRight() {
+      $quote.animate({ left: rightPos }, 3000, function() {
+        count++;
+        if (count < maxLeftToRight) {
+          animateRightToLeft();
+        } else {
+          animateRightToLeftFinal();
+        }
+      });
+    }
+
+    function animateRightToLeft() {
+      $quote.animate({ left: leftPos }, 3000, function() {
+        animateLeftToRight();
+      });
+    }
+
+    function animateRightToLeftFinal() {
+      $quote.animate({ left: leftPos }, 3000);
+    }
+
+    
+    $quote.css({ left: leftPos });
+    animateLeftToRight();
+  });
+</script>
+
+</body>
+</html>

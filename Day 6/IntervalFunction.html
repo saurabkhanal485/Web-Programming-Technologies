@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>IntervalFunction</title>
+    
+    </head>
+    <body>
+        <p id="count">Count:</p>
+        <p id="countfin"></p>
+<script>
+    function startCountdown(seconds){
+        let count =seconds;
+        const interValid = setInterval(() => {
+            console.log(count);
+            document.getElementById("count").innerText= "Count:" + count;
+            count--;
+            if (count < 0){
+                clearInterval(interValid);
+                document.getElementById("countfin").innerText="Countdown Finished";
+                console.log("Countdown Finished");
+            }
+        }, 1000);
+    }
+    setTimeout(()=>{
+        document.getElementById("countfin").innerText="Countdown Started";
+        startCountdown(5);
+    }, 1000);
+
+</script>
+
+    </body>
+</html>

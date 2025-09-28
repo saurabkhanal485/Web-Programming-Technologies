@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <emsp><title>Multiplication Table</title></emsp>
+</head>
+    <body>
+        <form onsubmit="multiplytable(event)">
+        <div>
+            <label>Enter the number to find multiplication table</label>
+            <input type="number"  id="num"/>
+            <input type="submit"/>
+        </div>
+        </form>
+        <table border="1" id="multiplicationTable">
+            <thead><tr><th>Number</th><th>Multiplier</th><th>Result</th></tr></thead>
+            <tbody></tbody>
+        </table>
+        <script>
+            function multiplytable(event){
+                event.preventDefault();
+            let numValue= document.getElementById("num").value;
+            let tbody=document.querySelector("#multiplicationTable tbody");
+            tbody.innerHTML="";
+            for (let i=1; i<=10; i++){
+                let row=`<tr><td>${numValue}</td><td>${i}</td> <td>${numValue*i}</td></tr>`
+                tbody.innerHTML += row;
+            }
+        }
+        </script>
+    </body>
+
+</html>

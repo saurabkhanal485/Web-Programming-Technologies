@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Assignment 2
+        </title>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script>
+            function showData(){
+                let request =new XMLHttpRequest();
+                request.open("GET","https://jsonplaceholder.typicode.com/posts");
+                request.send();
+                request.onload=function(){
+                    let data=JSON.parse(request.responseText);
+                    let tbody=document.getElementById("t2");
+                    tbody.innerHTML='';
+                    data.forEach(post => {
+                    const row =document.createElement("tr");
+
+                    row.innerHTML=`
+                    <td>${post.id}</td>
+                    <td>${post.title}</td>
+                    `
+
+                    tbody.appendChild(row);
+                    });
+                }
+            }
+        </script>
+    </head>
+
+    <body>
+        Form Data : <label></label><br><br>
+
+        <button type="button" onclick="showData()">Get Data</button>
+
+        <table border="2px" id="t1">
+            <thead>
+                <tr>
+                    <th>
+                        Id
+                    </th>
+                    <th>
+                        Title
+                    </th>
+                </tr>
+            </thead>
+            <tbody id="t2"></tbody>
+
+        </table>
+    </body>
+</html>

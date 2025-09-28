@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>registeration form</title>
+
+        <style>
+            .error message{
+                color: red;
+                font-size: 0.8em;
+                display: none;
+            }
+
+            .success message{
+                color: green;
+            }
+        </style>
+    </head>
+
+    <body>
+        <form >
+            <label for="username">username (3-10 characters)</label>
+            <input 
+            type="text"
+            id="username"
+            name="username"
+            required
+            minlength="3"
+            maxlength="10"
+            >
+            
+            <br><br>
+
+            <label for="password">password (1-50 characters)</label>
+            <input 
+            type="text"
+            id="password"
+            name="password"
+            minlength="5"
+            maxlength="15"
+            >
+            <br><br>
+             <button type="submit">Submit</button>
+  </form>
+
+  <div id="message"></div>
+
+  <script>
+    const form = document.getElementById("registerForm");
+    const messageDiv = document.getElementById("message");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); 
+      messageDiv.innerHTML = "";
+
+      try {
+        const username = form.username.value.trim();
+        const password = form.password.value.trim();
+
+        
+        if (username.length < 3 || username.length > 10) {
+          throw new Error("Username must be between 3 and 10 characters.");
+        }
+
+        if (password.length < 5 || password.length > 15) {
+          throw new Error("Password must be between 5 and 15 characters.");
+        }
+
+        
+        messageDiv.innerHTML = "<p class='success-message'>Form submitted successfully!</p>";
+
+      } catch (error) {
+        
+        messageDiv.innerHTML = `<p class='error-message'>Error: ${error.message}</p>`;
+      } finally {
+        console.log("Validation attempt complete."); 
+      }
+    });
+  </script>
+</body>
+</html>
+
+        

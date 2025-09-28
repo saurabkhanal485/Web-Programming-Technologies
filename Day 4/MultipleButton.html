@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Operations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 50px;
+        }
+        .container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .input-group, .button-group, .output-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .button-group {
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 10px 15px;
+            border: 1px solid #007BFF;
+            background-color: #007BFF;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #output {
+            margin-top: 20px;
+            border: 1px solid #eee;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            min-height: 50px;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Array Operations</h1>
+
+        <div class="input-group">
+            <label for="numberInput">Enter Number:</label>
+            <input type="number" id="numberInput">
+        </div>
+
+        <div class="button-group">
+            <button onclick="addAtEnd()">Add at End</button>
+            <button onclick="addAtStart()">Add at Start</button>
+            <button onclick="deleteFromEnd()">Delete from End</button>
+            <button onclick="deleteFromStart()">Delete from Start</button>
+            <button onclick="displayOddNumbers()">Display Odd</button>
+            <button onclick="displayEvenNumbers()">Display Even</button>
+        </div>
+
+        <div class="output-area">
+            <p>Current Array:</p>
+            <p id="output"></p>
+        </div>
+    </div>
+
+    <script>
+        
+        let numbers = [];
+
+        
+        const numberInput = document.getElementById('numberInput');
+        const outputElement = document.getElementById('output');
+
+        
+        function updateOutput() {
+            outputElement.textContent = numbers.join(', ');
+        }
+
+        function addAtEnd() {
+            const value = parseInt(numberInput.value);
+            if (!isNaN(value)) {
+                numbers.push(value); 
+                updateOutput();
+                numberInput.value = ''; 
+            }
+        }
+
+        function addAtStart() {
+            const value = parseInt(numberInput.value);
+            if (!isNaN(value)) {
+                numbers.unshift(value); 
+                updateOutput();
+                numberInput.value = '';
+            }
+        }
+
+        function deleteFromEnd() {
+            if (numbers.length > 0) {
+                numbers.pop(); 
+                updateOutput();
+            }
+        }
+
+        function deleteFromStart() {
+            if (numbers.length > 0) {
+                numbers.shift(); 
+                updateOutput();
+            }
+        }
+
+        function displayOddNumbers() {
+            const oddNumbers = numbers.filter(num => num % 2 !== 0); 
+            outputElement.textContent = oddNumbers.length > 0 ? oddNumbers.join(', ') : 'No odd numbers.';
+        }
+
+        function displayEvenNumbers() {
+            const evenNumbers = numbers.filter(num => num % 2 === 0); 
+            outputElement.textContent = evenNumbers.length > 0 ? evenNumbers.join(', ') : 'No even numbers.';
+        }
+
+        
+        updateOutput();
+    </script>
+</body>
+</html>
