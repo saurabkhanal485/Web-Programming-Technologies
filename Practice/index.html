@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            <h1>Heading</h1>
+        </title>
+    </head>
+     <body>
+    <iframe src="clock.html" title="Live Clock"></iframe>
+
+
+    <br/><br/>
+
+    <a target="_self" href="calculate.html"  >Calculate</a>
+
+    <br>
+
+    <br>
+
+    Enter Firstname : <input type = "text" id ="txt1" /> 
+        <br>
+        <span id ="fnameerr"></span>
+          <br>
+    Enter Lastname : <input type = "text" id ="txt2" /> 
+      <br>
+        <span id ="lnameerr"></span>
+          <br>
+    Enter Age : <input type = "number" id ="num" /> 
+      <br>
+        <span id ="ageerr"></span>
+          <br>
+
+
+    <button type="button"  onClick="Username()"> Generate</button>
+
+          <pre id ="result"></pre>
+
+
+        <br>
+
+    Enter Firstname : <input type = "text" id ="txt3" /> 
+        <br>
+        <span id ="fnameerrstud"></span>
+          <br>
+    Enter Lastname : <input type = "text" id ="txt4" /> 
+      <br>
+        <span id ="lnameerrstud"></span>
+          <br>
+    Enter Marks : <input type = "number" id ="num2" /> 
+      <br>
+        <span id ="markserrstud"></span>
+          <br>
+
+
+      <button type="button" onclick="Student()" >Display</button>
+
+      <br/>
+
+      <span id="StudentDetails"></span>
+
+
+
+
+          <script>
+
+            let stud = {
+              firstName : "John" , 
+              lastName : "Doe" ,
+              marks :50
+            }
+            function Student(){
+              
+                document.getElementById("fnameerrstud").textContent="";
+                 document.getElementById("lnameerrstud").textContent="";
+                  document.getElementById("markserrstud").textContent="";
+                let fname = document.getElementById("txt3").value.trim();
+                let lname = document.getElementById("txt4").value.trim();
+                let a = document.getElementById("num2").value;
+
+                let marks =parseInt(a);
+                let isValid=true;
+
+
+                 if (fname === ""){
+                    document.getElementById("fnameerrstud").textContent= "Enter Valid First Name";
+                    isValid=false;
+                }
+                
+                if (lname === ""){
+                    document.getElementById("lnameerrstud").textContent= "Enter Valid last Name";
+                     isValid=false;
+                }
+                
+                
+                if (marks === "" || isNaN(marks)){
+                    document.getElementById("markserrstud").textContent= "Enter Valid  Marks";
+                     isValid=false;
+                }
+
+
+                if(isValid){
+                stud.firstName = fname;
+                stud.lastName = lname;
+                stud.marks=marks;
+
+
+                  document.getElementById("StudentDetails").innerHTML = `FirstName : ${stud.firstName} <br>
+                  LastName:${stud.lastName} <br>
+                  Marks : ${stud.marks}<br>
+                  `
+                }
+
+            }
+  
+            function Username(){
+
+                document.getElementById("fnameerr").textContent="";
+                 document.getElementById("lnameerr").textContent="";
+                  document.getElementById("ageerr").textContent="";
+                   document.getElementById("result").textContent="";
+                let fname = document.getElementById("txt1").value.trim();
+                let lname = document.getElementById("txt2").value.trim();
+                let a = document.getElementById("num").value;
+
+                let age =parseInt(a);
+
+                let isValid=true;
+
+                if (fname === ""){
+                    document.getElementById("fnameerr").textContent= "Enter Valid First Name";
+                    isValid=false;
+                }
+                
+                if (lname === ""){
+                    document.getElementById("lnameerr").textContent= "Enter Valid last Name";
+                     isValid=false;
+                }
+                
+                
+                if (age === "" || isNaN(age)){
+                    document.getElementById("ageerr").textContent= "Enter Valid  Age";
+                     isValid=false;
+                }
+                if(isValid){
+                let firstTwoChar = fname.slice(0,2);
+                let lastTwoChar =lname.slice(-2);
+
+                const user = firstTwoChar + lastTwoChar + age;
+
+                document.getElementById("result").innerHTML =user ;
+                }
+              
+            }
+
+
+          </script>
+    </body>
+</html>

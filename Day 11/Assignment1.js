@@ -13,6 +13,8 @@ const server = http.createServer((req, res) => {
 });
 const PORT =8000;
 server.listen(PORT, "localhost" , () => {
-    console.log("Server Running!");
-    
+    console.log("Server Running!  at localhost:",PORT);
 })
+
+
+

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<head>
+    <body>
+        <div id="txt"></div>
+        <script>
+            function dateTime () {
+            const today = new Date();
+            let h =today.getHours();
+            let m=today.getMinutes();
+            let s =today.getSeconds();
+            const ampm = h < 12 ? 'Am' : 'Pm'; 
+            h =h % 12;
+            h = h ? h : 12;
+            m = m < 10 ? '0' + m  : m;
+            s = s < 10 ? '0' + s : s;  
+            let date = today.toLocaleDateString();
+
+            document.getElementById('txt').innerHTML = h + " " + m + " " + s + " " + ampm + " " + date;
+            setTimeout(dateTime,1000);
+            }
+
+            dateTime();
+        </script>
+    </body>
+</head>
+</html>
